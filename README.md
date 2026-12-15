@@ -4,6 +4,8 @@ Speech emotion recognition, trained from scratch. Record or upload a voice
 clip and the model predicts one of eight emotions: neutral, calm, happy,
 sad, angry, fearful, disgust, or surprised.
 
+**Live demo:** https://tonesense-ai.streamlit.app/
+
 Most voice assistants understand *what* you say. ToneSense looks at *how*
 you say it. There is no pretrained audio model and no external AI API
 behind this — the network is trained from random weights on RAVDESS.
@@ -55,6 +57,8 @@ recordings, 24 professional actors, 8 emotions (Livingstone & Russo,
 **Test set (actors 21–24, unseen speakers):** accuracy **0.679**,
 macro-F1 **0.668**, using the selected CNN + BiGRU model.
 
+![Confusion matrix](results/confusion_matrix.png)
+
 This is v2. The first version scored 0.642 accuracy / 0.620 macro-F1 on
 the same test split, but failed on a real laptop microphone, so v2 added
 the loudest-window crop, delta channels, and real-mic augmentation
@@ -64,24 +68,23 @@ Random-split tutorials on RAVDESS often report 85–90% accuracy, but that
 leaks speaker identity between train and test. These numbers are
 speaker-independent, which makes them lower and honest.
 
-## Run it
+## Try it
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements.txt
-python explore_data.py   # sanity-check the dataset
-python train.py          # optional: retrain CNN and CNN+BiGRU from scratch
-streamlit run app.py     # open the demo in your browser
+Open the [live demo](https://tonesense-ai.streamlit.app/), record or
+upload a clip, and speak for a full 3 seconds close to the mic. Very
+short clips get padded with silence and are much harder for the model.
+
+To run it locally instead:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-The trained v2 weights (`models/best_model.pth`, 4.6 MB) are included, so
-the demo runs without retraining. Training metrics are in
+The trained weights (`models/best_model.pth`, 4.6 MB) are included, so
+the demo runs without retraining. To retrain from scratch, download
+RAVDESS as described above and run `python train.py`; metrics land in
 `results/metrics.json`.
-
-For live recording, speak for a full 3 seconds close to the mic. Very
-short clips get padded with silence and are much harder for the model.
 
 ## Limitations
 
