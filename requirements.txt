@@ -1,10 +1,15 @@
 # ToneSense AI dependencies
-# Install PyTorch with GPU support first (Windows + NVIDIA):
+# On Linux (e.g. Streamlit Community Cloud) this installs the small
+# CPU-only PyTorch wheels instead of the multi-GB CUDA build.
+# For GPU training on Windows + NVIDIA, install PyTorch first:
 #   python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 # Then install the rest:
 #   python -m pip install -r requirements.txt
-torch==2.11.0
-torchaudio==2.11.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu; sys_platform == "linux"
+torchaudio==2.11.0+cpu; sys_platform == "linux"
+torch==2.11.0; sys_platform != "linux"
+torchaudio==2.11.0; sys_platform != "linux"
 librosa==1.0.1
 numpy==2.5.5
 scikit-learn==1.10.0
