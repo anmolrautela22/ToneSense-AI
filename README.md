@@ -72,9 +72,13 @@ py -m venv .venv
 python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 python explore_data.py   # sanity-check the dataset
-python train.py          # train CNN and CNN+BiGRU, save the best model
+python train.py          # optional: retrain CNN and CNN+BiGRU from scratch
 streamlit run app.py     # open the demo in your browser
 ```
+
+The trained v2 weights (`models/best_model.pth`, 4.6 MB) are included, so
+the demo runs without retraining. Training metrics are in
+`results/metrics.json`.
 
 For live recording, speak for a full 3 seconds close to the mic. Very
 short clips get padded with silence and are much harder for the model.

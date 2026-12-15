@@ -7,9 +7,10 @@ __pycache__/
 data/
 *.zip
 
-# Trained weights and feature cache - regenerate with python train.py
-models/
-*.pth
+# Feature cache and other weights - regenerate with python train.py
+# (the small trained model is kept so the demo runs without retraining)
+models/*
+!models/best_model.pth
 *.npz
 
 # Local junk

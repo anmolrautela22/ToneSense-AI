@@ -1,0 +1,12 @@
+{
+  "CNN": {
+    "val_macro_f1": 0.6
+  },
+  "CNN+BiGRU": {
+    "val_macro_f1": 0.6058
+  },
+  "best_model": "CNN+BiGRU",
+  "test_accuracy": 0.6792,
+  "test_macro_f1": 0.668,
+  "version": 2
+}
