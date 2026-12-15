@@ -1,0 +1,18 @@
+# Virtual environment - anyone can recreate it
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset - large, and it belongs to RAVDESS. README links to the source.
+data/
+*.zip
+
+# Trained weights and feature cache - regenerate with python train.py
+models/
+*.pth
+*.npz
+
+# Local junk
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
